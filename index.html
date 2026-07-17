@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minute — Catálogo de Tarefas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-inner">
+      <div class="marca">
+        <span class="marca-ponto"></span>
+        <span class="marca-nome">MINUTE</span>
+        <span class="marca-sub">Catálogo de tarefas</span>
+      </div>
+      <div class="contagem" id="contagem"></div>
+    </div>
+    <h1 class="titulo">173 tarefas, <em>dois mundos</em>.</h1>
+
+    <nav class="hubs" role="tablist" aria-label="Hubs">
+      <button class="hub-btn ativo" data-hub="residencial" role="tab" aria-selected="true">
+        <span class="hub-nome">Residencial</span>
+        <span class="hub-qtd" id="qtd-residencial"></span>
+      </button>
+      <button class="hub-btn" data-hub="comercial" role="tab" aria-selected="false">
+        <span class="hub-nome">Comercial</span>
+        <span class="hub-qtd" id="qtd-comercial"></span>
+      </button>
+    </nav>
+
+    <div class="filtros-linha">
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+      <input type="search" id="busca" class="busca" placeholder="Buscar tarefa…" aria-label="Buscar tarefa" />
+    </div>
+  </header>
+
+  <main>
+    <div class="grade" id="grade"></div>
+    <p class="vazio" id="vazio" hidden>Nenhuma tarefa encontrada. Limpe a busca ou escolha outra categoria.</p>
+  </main>
+
+  <footer class="rodape">
+    Fonte: Minute — Catálogo Completo de Tarefas (Shaip) · v1.13.0 · Imagens: coloque os arquivos na pasta <code>images/</code> com o nome indicado em cada card.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

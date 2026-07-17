@@ -1,0 +1,232 @@
+/* Minute — Catálogo de Tarefas */
+:root {
+  --tinta: #1c2321;
+  --papel: #eef0eb;
+  --cartao: #ffffff;
+  --residencial: #2e6f5e;   /* verde casa */
+  --comercial: #23527c;     /* azul indústria */
+  --acento: var(--residencial);
+  --acento-suave: #2e6f5e18;
+  --cinza: #6b7370;
+  --linha: #d7dbd4;
+  --raio: 14px;
+}
+body[data-hub="comercial"] {
+  --acento: var(--comercial);
+  --acento-suave: #23527c16;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--papel);
+  color: var(--tinta);
+  line-height: 1.5;
+  transition: background 0.3s;
+}
+
+.topo {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 18px;
+}
+.topo-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.marca { display: flex; align-items: baseline; gap: 10px; }
+.marca-ponto {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--acento);
+  align-self: center;
+  transition: background 0.3s;
+}
+.marca-nome {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 15px;
+}
+.marca-sub { font-size: 13px; color: var(--cinza); }
+.contagem { font-size: 13px; color: var(--cinza); font-variant-numeric: tabular-nums; }
+
+.titulo {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.05;
+  margin: 26px 0 22px;
+  letter-spacing: -0.01em;
+}
+.titulo em {
+  font-style: normal;
+  color: var(--acento);
+  transition: color 0.3s;
+}
+
+/* Hubs */
+.hubs {
+  display: inline-flex;
+  border: 1.5px solid var(--tinta);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.hub-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tinta);
+}
+.hub-btn.ativo { background: var(--tinta); color: #fff; }
+.hub-qtd {
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--acento);
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 8px;
+  transition: background 0.3s;
+}
+.hub-btn:not(.ativo) .hub-qtd { background: var(--linha); color: var(--tinta); }
+
+/* Filtros */
+.filtros-linha {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 260px; }
+.filtro {
+  appearance: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--linha);
+  background: var(--cartao);
+  color: var(--tinta);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.filtro:hover { border-color: var(--acento); }
+.filtro.ativo {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+.filtro .qtd { opacity: 0.6; margin-left: 4px; font-size: 11px; }
+
+.busca {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: var(--cartao);
+  min-width: 210px;
+}
+.busca:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+
+/* Grade de cards */
+main { max-width: 1180px; margin: 0 auto; padding: 8px 24px 40px; }
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgb(28 35 33 / 0.10);
+}
+.card-img {
+  aspect-ratio: 16 / 10;
+  background: var(--acento-suave);
+  position: relative;
+  overflow: hidden;
+}
+.card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card-img .placeholder {
+  position: absolute; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--acento);
+  font-size: 11px;
+  text-align: center;
+  padding: 10px;
+}
+.placeholder svg { opacity: 0.55; }
+.placeholder code {
+  font-size: 10px;
+  background: #ffffffaa;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: var(--tinta);
+  word-break: break-all;
+}
+.card-corpo { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card-grupo {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--acento);
+}
+.card-nome {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 600;
+  font-size: 16.5px;
+  line-height: 1.25;
+}
+.card-desc { font-size: 13px; color: var(--cinza); }
+
+.vazio { text-align: center; color: var(--cinza); padding: 48px 0; }
+
+.rodape {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 24px 36px;
+  font-size: 12px;
+  color: var(--cinza);
+  border-top: 1px solid var(--linha);
+}
+.rodape code { background: var(--cartao); padding: 1px 6px; border-radius: 5px; }
+
+button:focus-visible, .filtro:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card:hover { transition: none; transform: none; }
+}
+@media (max-width: 560px) {
+  .topo { padding: 20px 16px 14px; }
+  main { padding: 4px 16px 32px; }
+  .busca { width: 100%; }
+}
